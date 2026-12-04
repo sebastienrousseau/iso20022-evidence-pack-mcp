@@ -19,14 +19,20 @@ ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # pyproject.toml carries ``readme = "README.md"``, so README.md must be
-# present at build-time for ``pip install .`` to resolve the package metadata.
+# present at build-time for ``pip wheel .`` to resolve the package metadata.
+COPY requirements/runtime.txt ./requirements/runtime.txt
 COPY pyproject.toml README.md ./
 COPY iso20022_evidence_pack_mcp ./iso20022_evidence_pack_mcp
 
-# Install this package (and its published runtime deps: mcp, pydantic) into a
-# self-contained virtualenv.
+# Install this package into a self-contained virtualenv. Every runtime
+# dependency comes hash-pinned from requirements/runtime.txt; the package
+# is built as a wheel and installed with --no-deps, so nothing resolves an
+# unpinned version.
 RUN python -m venv /opt/venv \
-    && /opt/venv/bin/pip install .
+    && /opt/venv/bin/pip install --require-hashes -r requirements/runtime.txt \
+    && /opt/venv/bin/pip wheel --no-deps -w /build/wheels . \
+    && /opt/venv/bin/pip install --no-deps /build/wheels/*.whl \
+    && /opt/venv/bin/pip check
 
 
 FROM python:3.15-slim@sha256:94d3426f1def7db4a106a232ac121bfd975393e5dfd40a619b955fae45fe7913
