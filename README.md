@@ -9,7 +9,7 @@
 [![Quality][quality-badge]][quality-url]
 [![OpenSSF Scorecard][scorecard-badge]][scorecard-url]
 [![Documentation][docs-badge]][docs-url]
-[![Glama MCP server score][glama-badge]][glama-url]
+<a href="https://glama.ai/mcp/servers/sebastienrousseau/iso20022-evidence-pack-mcp"><img src="https://glama.ai/mcp/servers/sebastienrousseau/iso20022-evidence-pack-mcp/badges/score.svg" alt="Glama MCP server score" height="28" /></a>
 
 <p align="center">
   <img src=".github/demo.gif" alt="iso20022-evidence-pack-mcp Demo" width="100%" />
@@ -533,5 +533,3 @@ Built alongside the servers of the ISO 20022 MCP Suite and the
 [scorecard-url]: https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/iso20022-evidence-pack-mcp
 [tests-badge]: https://img.shields.io/github/actions/workflow/status/sebastienrousseau/iso20022-evidence-pack-mcp/ci.yml?branch=main&label=Tests&style=for-the-badge
 [tests-url]: https://github.com/sebastienrousseau/iso20022-evidence-pack-mcp/actions/workflows/ci.yml
-[glama-badge]: https://glama.ai/mcp/servers/sebastienrousseau/iso20022-evidence-pack-mcp/badges/score.svg
-[glama-url]: https://glama.ai/mcp/servers/sebastienrousseau/iso20022-evidence-pack-mcp
