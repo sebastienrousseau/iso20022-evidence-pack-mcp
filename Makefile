@@ -1,4 +1,4 @@
-.PHONY: help install dev test lint format type-check security pip-compile clean examples check demo
+.PHONY: help install dev test lint format type-check security pip-compile clean examples check demo man man-check install-man uninstall-man
 
 PYTHON ?= python3
 POETRY ?= poetry
@@ -45,6 +45,37 @@ pip-compile: ## Regenerate hash-pinned requirements/*.txt from requirements/*.in
 			--python-version "$$py" "$$f" -o "$${f%.in}.txt"; \
 	done
 
+# The manual page: the options come from the argument parser, the rest from
+# man/iso20022-evidence-pack-mcp.include. Nobody edits the page itself.
+PROG := iso20022-evidence-pack-mcp
+VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+BUILD ?= build
+MAN_PYTHON ?= $(POETRY) run python
+MANPAGE := $(BUILD)/man/$(PROG).1
+PREFIX ?= /usr/local
+MANDIR ?= $(PREFIX)/share/man/man1
+
+man: ## Build the manual page from the argument parser
+	@mkdir -p $(dir $(MANPAGE))
+	COLUMNS=80 $(MAN_PYTHON) -c 'from argparse_manpage.cli import main; main()' \
+		--module iso20022_evidence_pack_mcp._command_line --function build_parser \
+		--prog $(PROG) --project-name $(PROG) --version $(VERSION) \
+		--description "MCP server for ISO 20022 audit evidence packs" \
+		--manual-title "$(PROG) manual" --author "Sebastien Rousseau" \
+		--url https://github.com/sebastienrousseau/$(PROG) \
+		--include man/$(PROG).include --output $(MANPAGE)
+
+man-check: man ## Fail when man has anything to say about the page
+	@out=$$(man --warnings -E UTF-8 -l -Tutf8 -Z $(MANPAGE) 2>&1 >/dev/null) \
+		&& test -z "$$out" || { echo "$$out" >&2; exit 1; }
+
+install-man: man ## Install the manual page under DESTDIR/PREFIX
+	install -d $(DESTDIR)$(MANDIR)
+	install -m 644 $(MANPAGE) $(DESTDIR)$(MANDIR)/$(PROG).1
+
+uninstall-man: ## Remove the manual page from DESTDIR/PREFIX
+	rm -f $(DESTDIR)$(MANDIR)/$(PROG).1
+
 clean: ## Remove build artifacts and caches
 	rm -rf build/ dist/ *.egg-info .eggs/
 	rm -rf .pytest_cache/ .mypy_cache/ .ruff_cache/ htmlcov/
@@ -62,4 +93,4 @@ examples: ## Verify example scripts run (examples/*.py)
 	done; \
 	if [ "$$found" = 0 ]; then echo "no example scripts found in examples/"; fi
 
-check: lint type-check test ## Run all gates (REQUIRED before commit): lint + type-check + test
+check: lint type-check test man-check ## Run all gates (REQUIRED before commit): lint + type-check + test

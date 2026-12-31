@@ -39,6 +39,7 @@ in the [ISO 20022 MCP Suite](#the-iso-20022-mcp-suite).
 - [Overview](#overview)
 - [The ISO 20022 MCP Suite](#the-iso-20022-mcp-suite)
 - [Install](#install)
+- [Manual page](#manual-page)
 - [Quick Start](#quick-start)
 - [Transports](#transports) — stdio, streamable HTTP (2026-07-28 and 2025-11-25), SSE and authenticated HTTP from one command line
 - [Tools](#tools)
@@ -141,6 +142,17 @@ venv\Scripts\activate           # Windows
 python -m pip install -U iso20022-evidence-pack-mcp
 ```
 </details>
+
+## Manual page
+
+`make man` builds the page from the program's own options, and
+`make install-man` installs it. The wheel cannot carry it, so this needs a
+clone:
+
+```sh
+make dev                                   # the tools, once
+make install-man PREFIX="$HOME/.local"     # then: man iso20022-evidence-pack-mcp
+```
 
 ## Quick Start
 
