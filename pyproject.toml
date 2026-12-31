@@ -66,6 +66,8 @@ ruff = ">=0.1,<0.18"
 mypy = ">=1.11,<3.0"
 interrogate = "^1.7"
 bandit = "^1.7.0"
+# `make man` builds the manual page from the argument parser.
+argparse-manpage = ">=4.8"
 # Cloud extras + AWS mocking, so the cloud-tool tests can import and mock them.
 boto3 = ">=1.34,<2"
 hvac = ">=2.0,<3"

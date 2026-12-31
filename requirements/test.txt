@@ -13,6 +13,9 @@ anyio==4.15.1 \
     #   mcp
     #   sse-starlette
     #   starlette
+argparse-manpage==4.8 \
+    --hash=sha256:d55ce1c246479ddd82871170a8cc543a6831bb68c87a298e47f0663a9330b74f
+    # via -r requirements/test.in
 attrs==26.1.0 \
     --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309 \
     --hash=sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32
@@ -24,15 +27,15 @@ backports-asyncio-runner==1.2.0 ; python_full_version < '3.11' \
     --hash=sha256:0da0a936a8aeb554eccb426dc55af3ba63bcdc69fa1a600b5bb305413a4477b5 \
     --hash=sha256:a5aa7b2b7d8f8bfcaa2b57313f70792df84e32a2a746f585213373f900b42162
     # via pytest-asyncio
-boto3==1.43.108 \
-    --hash=sha256:03341f089158368acf83e921aca98b706095322ca52bc4c039a616940aa5ad41 \
-    --hash=sha256:19e9da95ef0c494e27052049a42137550e66730509bb613e76eaa30ddf9a7170
+boto3==1.45.11 \
+    --hash=sha256:288727074da59b1950d4ad9c849511e3240a4d8fc8ab52e15fc01cd417ad0268 \
+    --hash=sha256:c840554b55b763a8126c8565af7c81a3b7fa4a45cc109fe72f45db8f840a34cd
     # via
     #   -r requirements/test.in
     #   moto
-botocore==1.43.108 \
-    --hash=sha256:ab9d16c6b4350aaa54ed28202dfa2998b2d735fdbf3247eb60af469d8d48a5b8 \
-    --hash=sha256:ee4f75cf3bdbb0da7912e089950e8112f692016539d939312c771499958e6cfd
+botocore==1.45.11 \
+    --hash=sha256:1e685641174232f8602a3fef9154b9de1fed3c1068c0cae403449f836f46a2ea \
+    --hash=sha256:43607ae241b05d5e1b71898ab635a921b42a09bdd91f0406389d4395ed552475
     # via
     #   boto3
     #   moto
@@ -1423,6 +1426,7 @@ tomli==2.4.1 ; python_full_version <= '3.11' \
     --hash=sha256:ff18e6a727ee0ab0388507b89d1bc6a22b138d1e2fa56d1ad494586d61d2eae9 \
     --hash=sha256:ff2983983d34813c1aeb0fa89091e76c3a22889ee83ab27c5eeb45100560c049
     # via
+    #   argparse-manpage
     #   coverage
     #   interrogate
     #   pytest
